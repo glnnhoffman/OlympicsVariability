@@ -1,0 +1,257 @@
+:root {
+  --ink: #0c0f1a;
+  --muted: #5a6475;
+  --wash: #f3f0ea;
+  --card: #ffffff;
+  --accent: #e35a3c;
+  --accent-2: #1f7a8c;
+  --accent-3: #f1b24a;
+  --accent-4: #4d9f70;
+  --shadow: 0 20px 40px rgba(15, 19, 30, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, #f9f4e8 0%, #f2efe9 40%, #ebe7e1 100%);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 44px;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #fff4ec, #ffffff);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.hero-value {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.hero-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.control label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d6d1c8;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.kpi p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.kpi h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.card-header p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chart {
+  min-height: 240px;
+}
+
+.compare-summary {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.span-12 { grid-column: span 12; }
+.span-7 { grid-column: span 7; }
+.span-6 { grid-column: span 6; }
+.span-5 { grid-column: span 5; }
+
+.donut-wrap {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+}
+
+.legend {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.insights {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: #fffaf2;
+  box-shadow: var(--shadow);
+}
+
+.insights h3 {
+  margin-top: 0;
+}
+
+.insights ul {
+  margin: 0;
+  padding-left: 18px;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--muted);
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #141922;
+  color: #fef6ec;
+  font-size: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.tooltip.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .span-7,
+  .span-6,
+  .span-5,
+  .span-12 {
+    grid-column: span 12;
+  }
+}

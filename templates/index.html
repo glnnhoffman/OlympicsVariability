@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Olympic Medal Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Olympic Medal Dashboard</p>
+          <h1>Olympic Medal Pulse</h1>
+          <p class="subtitle">Track country performance across Olympic history with fast filters, host insights, and medal trends.</p>
+        </div>
+        <div class="hero-card">
+          <p class="hero-label">Quick Take</p>
+          <div id="hero-highlight" class="hero-value">Loading data...</div>
+          <p class="hero-note">Based on the selected season and year range.</p>
+        </div>
+      </header>
+
+      <section class="controls">
+        <div class="control">
+          <label for="season-select">Season</label>
+          <select id="season-select">
+            <option value="All">All</option>
+            <option value="Summer">Summer</option>
+            <option value="Winter">Winter</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="year-start">From</label>
+          <select id="year-start"></select>
+        </div>
+        <div class="control">
+          <label for="year-end">To</label>
+          <select id="year-end"></select>
+        </div>
+        <div class="control">
+          <label for="medal-select">Medal Focus</label>
+          <select id="medal-select">
+            <option value="All">All</option>
+            <option value="GOLD">Gold</option>
+            <option value="SILVER">Silver</option>
+            <option value="BRONZE">Bronze</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="sport-select">Sport</label>
+          <select id="sport-select"></select>
+        </div>
+        <div class="control">
+          <label for="country-select">Spotlight Country</label>
+          <select id="country-select"></select>
+        </div>
+        <div class="control">
+          <label for="compare-a">Compare A</label>
+          <select id="compare-a"></select>
+        </div>
+        <div class="control">
+          <label for="compare-b">Compare B</label>
+          <select id="compare-b"></select>
+        </div>
+      </section>
+
+      <section class="kpis">
+        <div class="kpi">
+          <p>Total Medals</p>
+          <h2 id="kpi-total">-</h2>
+        </div>
+        <div class="kpi">
+          <p>Countries on Podium</p>
+          <h2 id="kpi-countries">-</h2>
+        </div>
+        <div class="kpi">
+          <p>Games Covered</p>
+          <h2 id="kpi-games">-</h2>
+        </div>
+        <div class="kpi">
+          <p>Gold Share</p>
+          <h2 id="kpi-gold">-</h2>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card span-7">
+          <div class="card-header">
+            <h3>Top Countries by Medal Count</h3>
+            <p>Ranked by total medals within the filtered range.</p>
+          </div>
+          <div id="bar-chart" class="chart"></div>
+        </div>
+        <div class="card span-5">
+          <div class="card-header">
+            <h3>Medal Mix</h3>
+            <p>Distribution of gold, silver, and bronze medals.</p>
+          </div>
+          <div class="donut-wrap">
+            <div id="donut-chart"></div>
+            <div id="donut-legend" class="legend"></div>
+          </div>
+        </div>
+        <div class="card span-12">
+          <div class="card-header">
+            <h3>Medal Trajectories</h3>
+            <p>Year-by-year total medals for the top five countries.</p>
+          </div>
+          <div id="line-chart" class="chart"></div>
+        </div>
+        <div class="card span-6">
+          <div class="card-header">
+            <h3>Spotlight Country Timeline</h3>
+            <p>Follow the selected country across the Olympics.</p>
+          </div>
+          <div id="spotlight-chart" class="chart"></div>
+        </div>
+        <div class="card span-6">
+          <div class="card-header">
+            <h3>Country vs Country</h3>
+            <p>Compare medal totals across the selected years.</p>
+          </div>
+          <div id="compare-chart" class="chart"></div>
+          <p id="compare-summary" class="compare-summary"></p>
+        </div>
+        <div class="card span-12">
+          <div class="card-header">
+            <h3>Host Nation Bounce</h3>
+            <p>How host countries performed relative to their previous three games.</p>
+          </div>
+          <div id="host-chart" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="insights">
+        <h3>Highlights</h3>
+        <ul id="insight-list"></ul>
+      </section>
+    </div>
+
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
